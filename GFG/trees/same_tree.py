@@ -41,6 +41,20 @@ def isSameTree(p,q):
 
     return (p.val == q.val ) and (isSameTree(p.left,q.left)) and (isSameTree(p.right,q.right)) 
 
+def my_optimized_sol(p,q):
+    if p is None and q is None:
+        return True 
+
+    if p is None or q is None:
+        return False 
+    
+    if p.val!=q.val:
+        return False 
+    
+    left_subtree_bool_res  = my_optimized_sol(p.left,q.left)
+    right_subtree_bool_res = my_optimized_sol(p.right,q.right)
+    return left_subtree_bool_res and right_subtree_bool_res
+
 root_p = Node(1)
 p_node_left = Node(2)
 p_node_right = Node(3)
