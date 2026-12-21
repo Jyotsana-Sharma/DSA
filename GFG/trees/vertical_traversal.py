@@ -1,14 +1,14 @@
 """
 Vertical traversal in trees:
-       1                       -> Level 1, vertical 0 
-     /    \                    -> Level 2, vertical -1 
-    2      3                   -> Level 3, vertical -2 
-   / \    /  \
-  4   10  9   10               -> Level 4, vertical -2  
-   \
-    5                          -> Level 5, vertical -1 
-     \
-      6                        -> Level 6, vertical 0  
+               1 (0,0)
+            /      \
+       2 (1,-1)    3 (1,1)
+        /  \        /  \
+  4 (2,-2) 10(2,0) 9(2,0) 10(2,2)
+       \
+       5 (3,-1)
+         \
+         6 (4,0)                  
 In vertical traversal of a tree we need to know the level wise traversal first 
 I have already added level in above example tree
 Now we need to have vertical that is vertices the root node one is 0 and as we move leftwards we decrement the number
