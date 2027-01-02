@@ -20,6 +20,7 @@ Dictionary for storing only those nodes which are being visited for a particular
 For above example queue would look like below if we do a dry run : 
 queue = (6,0),(3,-1),(4,1),(2,0),(9,0),(3,2),(9,2)
 map_dict = {0:6,-1:3,1:4,2:3}
+For the Bottom View of a Binary tree we donot need to maintain the first visted node we just need to update the map_dict 
 
 """
 
@@ -50,6 +51,25 @@ class topViewBinaryTree:
         res = sorted_dict.keys()
         return list(res)
 
+
+class BottomViewBinaryTree:
+    def bottom_view_of_binary_tree(root):
+        queue = deque()
+        map_dict = {}
+
+        queue.append((root,0))
+        while queue:
+            data_tuple = queue.popleft()
+            node = data_tuple[0]
+            col = data_tuple[1]
+            map_dict[col]=node.val 
+            if node.left:
+                queue.append((node.left,col-1))
+            if node.right:
+                queue.append((node.right,col+1))
+        sorted_dict = dict(sorted(map_dict.items()))
+        res = list(sorted_dict.values())
+        return res 
 
             
 
